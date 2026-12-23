@@ -16,7 +16,7 @@ py gopro_telemetry_overlay.py GX010440.MP4 GX010441.MP4
 
 ## Telemetry Display & Fields
 
-By default, --fields shutter,iso,wb is used, rendering as:
+By default, --fields shutter,iso,wb,gyroaxes,accelaxes,temp is used, rendering as:
 ```
 1/120s 180°  ISO 2665  WB 5500K
 ```
@@ -91,7 +91,7 @@ py gopro_telemetry_overlay.py GX010440.MP4 GX010441.MP4
 
 ## 顯示內容
 
-預設 `--fields shutter,iso,wb`，例如：
+預設 `--fields shutter,iso,wb,gyroaxes,accelaxes,temp`，例如：
 
 ```
 1/120s 180°   ISO 2665
