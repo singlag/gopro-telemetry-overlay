@@ -1,25 +1,26 @@
-
-GoPro Telemetry Overlay Subtitle Generator
+# GoPro Telemetry Overlay Subtitle Generator
 
 A zero-dependency Python tool that parses the GPMF telemetry track (gpmd) directly from GoPro MP4 files and generates styled .ass subtitles. It renders a clean telemetry HUD overlay in your media player showing shutter speed, shutter angle, ISO, white balance, and optional GPS speed/altitude, gyro, acceleration, and temperature data.
 Built purely with the Python standard library—no pip packages or ffmpeg required (unless using --burn to hardcode subtitles into the video).
 
-Quick Start (Windows)
+## Quick Start (Windows)
 
 Simply drag and drop your MP4 file(s) onto overlay.bat. It will generate a matching .ass file in the same directory (e.g., GX010440.MP4 → GX010440.ass).
 Open the video in mpv, VLC, PotPlayer, or MPC-HC, and the telemetry overlay will load automatically (mpv is recommended for the smoothest high-framerate .ass rendering).
 Alternatively, run via command line:
 bash
+```
 py gopro_telemetry_overlay.py GX010440.MP4
 py gopro_telemetry_overlay.py GX010440.MP4 GX010441.MP4
-請謹慎使用程式碼。
+```
 
-Telemetry Display & Fields
+## Telemetry Display & Fields
 
 By default, --fields shutter,iso,wb is used, rendering as:
-text
+```
 1/120s 180°  ISO 2665  WB 5500K
-請謹慎使用程式碼。
+```
+
 • 180° Shutter Rule Alert: Shutter angle is automatically calculated based on the video's frame rate (e.g., 1/120s at 60fps = 180°). Whenever the shutter angle drops slower than 200°, the shutter readout turns orange so you can spot broken 180° shutter caps at a glance (disable with --slow-angle 0).
 • Auto-Skip Missing Streams: If a requested stream doesn't exist in the file (e.g., GPS was turned off), it is automatically skipped without errors.
 
@@ -36,7 +37,7 @@ gyro	Gyroscope angular velocity (°/s)	12.5 °/s
 accel	Accelerometer force (g)	1.02 g
 temp	Camera/sensor temperature	38°C
 
-Available Fields (--fields)匯出至「試算表」
+Available Fields (--fields)
 Example: --fields shutter,iso,wb,gps,gyro
 
 CLI Options
@@ -51,15 +52,15 @@ text
 --rate HZ           Maximum overlay refresh rate per second (default: 30)
 --offset SEC        Time shift in seconds (use negative values if trimmed in Gyroflow)
 --out DIR           Custom output directory
-請謹慎使用程式碼。
 
-Limitations
+
+## Limitations
 
 • Original Files Only: Requires original GoPro .MP4 (or .LRV) files. Videos exported from NLEs, Gyroflow, or re-encoded via other tools typically strip the gpmd metadata track (the script will notify you if the track is missing).
 • Text HUD Only: Because this relies on subtitle formats, it cannot render graphical gauges, speedometers, charts, or GPS maps. If you need graphical visualizations, use --csv to export the raw data for external plotting tools.
 • Time Synchronization: Start times for each GPMF payload are extracted directly from the MP4 stts box, with sub-samples evenly distributed across the payload duration. Tested against goprotelemetryextractor CSV timestamps with under 1 frame of variance—more than accurate enough for real-time overlay playback.
 
-Verification
+## Verification
 
 • Synthetic MP4 Test Suite (test_synthetic.py): Passed parsing for SHUT, ISOE, WBAL, GPS5, GYRO, and ACCL, SCAL scaling factors, slow-shutter orange highlighting, and .ass / .srt / .csv exports.
 Would you like me to:
